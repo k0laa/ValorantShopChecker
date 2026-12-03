@@ -1,8 +1,9 @@
 import { cookies } from "next/headers";
 import { EncryptJWT, jwtDecrypt } from "jose";
+import { createHash } from "node:crypto";
 
 const encoder = new TextEncoder();
-const key = () => encoder.encode(required("SESSION_SECRET"));
+const key = () => createHash("sha256").update(required("SESSION_SECRET")).digest();
 const cookieName = "shop_session";
 export type Session = { panel: true; riotSub?: string; providerAccessToken?: string };
 
