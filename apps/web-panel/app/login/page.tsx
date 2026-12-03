@@ -1,0 +1,1 @@
+export default function Login() { return <main><h1>Shop paneli</h1><p className="muted">Önce panel parolanızla erişimi doğrulayın.</p><form action="/api/auth/login" method="post"><input name="password" type="password" autoComplete="current-password" required aria-label="Panel parolası"/><button>Panele gir</button></form></main>; }

@@ -1,18 +1,23 @@
-# .NET build çıktıları
-bin/
-obj/
-publish/
+# Build çıktıları ve bağımlılıklar
+**/bin/
+**/obj/
+**/publish/
+**/node_modules/
+**/.next/
+**/coverage/
 
-# Visual Studio / Rider
+# Sırlar ve yerel ayarlar
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# IDE / işletim sistemi
 .vs/
 .idea/
 *.user
 *.suo
-
-# Publish edilmiş tek exe (isterseniz Releases'e yükleyin, repoya koymayın)
 *.exe
-
-# İşletim sistemi
 Thumbs.db
 desktop.ini
 .DS_Store

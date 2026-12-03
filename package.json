@@ -1,0 +1,10 @@
+{
+  "name": "valorant-shop-checker",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "npm --workspace @valorant-shop/web-panel run dev",
+    "build": "npm --workspace @valorant-shop/web-panel run build",
+    "lint": "npm --workspace @valorant-shop/web-panel run lint"
+  }
+}
