@@ -5,7 +5,12 @@ export const noStore = { "Cache-Control": "no-store, max-age=0", "X-Content-Type
 
 export function sameOrigin(request: NextRequest) {
   const origin = request.headers.get("origin");
-  return !!origin && origin === new URL(request.url).origin;
+  if (origin) return origin === new URL(request.url).origin;
+  // Bazı mobil tarayıcılar klasik form POST'larında Origin göndermiyor.
+  // Oturum çerezi SameSite=Strict olduğu için bu durumda çapraz-site çerez
+  // taşınmaz; Fetch Metadata varsa yine açıkça doğruluyoruz.
+  const site = request.headers.get("sec-fetch-site");
+  return site === null || site === "same-origin" || site === "same-site" || site === "none";
 }
 
 export function safeEqual(a: string, b: string) {
